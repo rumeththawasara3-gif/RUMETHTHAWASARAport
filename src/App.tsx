@@ -218,6 +218,17 @@ export default function App() {
   const [newReviewName, setNewReviewName] = useState('');
   const [newReviewRating, setNewReviewRating] = useState('5');
   const [newReviewComment, setNewReviewComment] = useState('');
+  const [clickAnim, setClickAnim] = useState<{ x: number; y: number; text: string } | null>(null);
+
+  const handleRetroClick = (e: React.MouseEvent<HTMLAnchorElement>, label: string) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setClickAnim({
+      x: rect.left + rect.width / 2,
+      y: rect.top,
+      text: `+1000 PTS (${label})`
+    });
+    setTimeout(() => setClickAnim(null), 1200);
+  };
 
   // Fetch live Google Business reviews via Google Places API (Place ID: ChIJLVEghIUD4zoRYS4VAz7hFW4)
   useEffect(() => {
@@ -654,7 +665,52 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-3 relative p-4 rounded-xl bg-neutral-950/80 border border-pink-500/30 shadow-[0_0_25px_rgba(236,72,153,0.15)] overflow-hidden">
+                {/* Retro Graffiti background tags / spray accents */}
+                <div className="absolute -top-3 -right-2 text-[10px] font-mono font-black uppercase text-pink-500/25 pointer-events-none select-none tracking-[0.3em]">
+                  [ 1998 ARCADE ]
+                </div>
+                <div className="absolute -bottom-2 -left-2 text-[10px] font-mono font-black uppercase text-cyan-400/25 pointer-events-none select-none tracking-[0.3em]">
+                  VICTORY // NVIDIA
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-black uppercase tracking-wider text-white flex items-center gap-2 relative z-10" style={{ textShadow: '2px 2px 0px #ec4899, -2px -2px 0px #06b6d4' }}>
+                  <span className="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping" />
+                  GTA VI PC Port
+                </h3>
+                <div className="flex flex-wrap items-center gap-3 relative z-10">
+                  <a
+                    href="https://github.com/trustno1-coder/VIctory-NVIDIA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => handleRetroClick(e, 'GitHub')}
+                    className="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-xs font-mono font-bold text-pink-400 hover:text-pink-300 border border-pink-500/50 hover:border-pink-400 transition-all shadow-[0_0_12px_rgba(236,72,153,0.2)] inline-flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                  >
+                    <span>GitHub Repository</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="magnet:?xt=urn:btih:465d6a0eac381e68ca77115f44f19f0c968b9590&tr=udp://open.tracker.cl:1337/announce"
+                    onClick={(e) => handleRetroClick(e, 'Magnet')}
+                    className="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 border border-cyan-500/50 hover:border-cyan-400 transition-all shadow-[0_0_12px_rgba(6,182,212,0.2)] inline-flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                  >
+                    <span>Magnet Link</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+                {/* Floating Retro Game Click Animation Popup */}
+                {clickAnim && (
+                  <div 
+                    className="fixed z-50 pointer-events-none text-xs font-mono font-black text-amber-400 bg-neutral-950 px-3 py-1 rounded border border-amber-400/80 shadow-[0_0_15px_rgba(251,191,36,0.8)] animate-bounce"
+                    style={{ left: `${clickAnim.x}px`, top: `${clickAnim.y - 40}px`, transform: 'translateX(-50%)' }}
+                  >
+                    ✨ {clickAnim.text} ✨
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-neutral-400 block text-interactive">
                   ABOUT ME
                 </span>
