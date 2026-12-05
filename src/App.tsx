@@ -302,14 +302,10 @@ export default function App() {
     fetchGoogleReviews();
   }, []);
 
-  // Video auto-rotation timer (8s)
+  // Video auto-rotation timer disabled per user request
   useEffect(() => {
-    if (isVidPaused) return;
-    const interval = setInterval(() => {
-      setCurrentVidIndex((prev) => (prev + 1) % CAROUSEL_VIDEOS.length);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, [isVidPaused]);
+    // Automatic rotation stopped
+  }, []);
 
   // Photo auto-rotation timer (3s)
   useEffect(() => {
@@ -1099,10 +1095,32 @@ export default function App() {
           </div>
 
           <div 
-            className="relative w-full flex items-center justify-center min-h-[500px] overflow-hidden px-4" 
+            className="relative w-full flex items-center justify-center min-h-[500px] overflow-hidden px-4 touch-pan-y" 
             id="video-carousel-wrapper"
             onMouseEnter={() => setIsVidPaused(true)}
             onMouseLeave={() => setIsVidPaused(false)}
+            onTouchStart={(e) => {
+              const touchStartX = e.touches[0].clientX;
+              (e.currentTarget as any)._touchStartX = touchStartX;
+            }}
+            onTouchEnd={(e) => {
+              const touchEndX = e.changedTouches[0].clientX;
+              const startX = (e.currentTarget as any)._touchStartX || 0;
+              if (startX - touchEndX > 50) {
+                nextVideo();
+              } else if (touchEndX - startX > 50) {
+                prevVideo();
+              }
+            }}
+            onWheel={(e) => {
+              if (Math.abs(e.deltaX) > 20 || Math.abs(e.deltaY) > 30) {
+                if (e.deltaX > 0 || e.deltaY > 0) {
+                  nextVideo();
+                } else {
+                  prevVideo();
+                }
+              }
+            }}
           >
             <div className="flex items-center justify-center gap-6 md:gap-10 transition-all duration-700 ease-out" id="video-carousel-track">
               {[
@@ -1124,8 +1142,13 @@ export default function App() {
                     playsInline
                     muted
                     autoPlay={isCenter}
-                    loop={isCenter}
+                    loop={false}
                     controls={isCenter}
+                    onEnded={() => {
+                      if (isCenter) {
+                        nextVideo();
+                      }
+                    }}
                     onError={(e) => {
                       console.error('Video load error:', CAROUSEL_VIDEOS[index]);
                     }}
@@ -1164,10 +1187,32 @@ export default function App() {
           </div>
 
           <div 
-            className="relative w-full flex items-center justify-center min-h-[450px] overflow-hidden px-4" 
+            className="relative w-full flex items-center justify-center min-h-[450px] overflow-hidden px-4 touch-pan-y" 
             id="photo-carousel-wrapper"
             onMouseEnter={() => setIsPhotoPaused(true)}
             onMouseLeave={() => setIsPhotoPaused(false)}
+            onTouchStart={(e) => {
+              const touchStartX = e.touches[0].clientX;
+              (e.currentTarget as any)._touchStartX = touchStartX;
+            }}
+            onTouchEnd={(e) => {
+              const touchEndX = e.changedTouches[0].clientX;
+              const startX = (e.currentTarget as any)._touchStartX || 0;
+              if (startX - touchEndX > 50) {
+                nextPhoto();
+              } else if (touchEndX - startX > 50) {
+                prevPhoto();
+              }
+            }}
+            onWheel={(e) => {
+              if (Math.abs(e.deltaX) > 20 || Math.abs(e.deltaY) > 30) {
+                if (e.deltaX > 0 || e.deltaY > 0) {
+                  nextPhoto();
+                } else {
+                  prevPhoto();
+                }
+              }
+            }}
           >
             <div className="flex items-center justify-center gap-6 md:gap-10 transition-all duration-700 ease-out" id="photo-carousel-track">
               {[
