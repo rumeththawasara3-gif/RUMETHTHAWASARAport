@@ -218,17 +218,6 @@ export default function App() {
   const [newReviewName, setNewReviewName] = useState('');
   const [newReviewRating, setNewReviewRating] = useState('5');
   const [newReviewComment, setNewReviewComment] = useState('');
-  const [clickAnim, setClickAnim] = useState<{ x: number; y: number; text: string } | null>(null);
-
-  const handleRetroClick = (e: React.MouseEvent<HTMLAnchorElement>, label: string) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setClickAnim({
-      x: rect.left + rect.width / 2,
-      y: rect.top,
-      text: `+1000 PTS (${label})`
-    });
-    setTimeout(() => setClickAnim(null), 1200);
-  };
 
   // Fetch live Google Business reviews via Google Places API (Place ID: ChIJLVEghIUD4zoRYS4VAz7hFW4)
   useEffect(() => {
@@ -550,6 +539,190 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-neutral-900 text-neutral-100 selection:bg-neutral-100 selection:text-neutral-900 relative overflow-x-hidden font-sans">
+      {/* Fixed bottom continuous looping Christmas delivery scene overlay */}
+      <div style={{ position: 'fixed', bottom: 0, left: 0, width: '100vw', zIndex: 9999, pointerEvents: 'none' }}>
+        {/* Left Side: Pile / Mountain of Wrapped Christmas Presents */}
+        <div className="absolute bottom-0 left-4 sm:left-8 z-10 select-none">
+          <svg viewBox="0 0 120 70" className="w-24 sm:w-32 h-16 sm:h-20 drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
+            {/* Box 1 (Base Left) */}
+            <rect x="5" y="35" width="35" height="30" fill="#dc2626" rx="2" />
+            <rect x="20" y="35" width="5" height="30" fill="#facc15" />
+            <rect x="5" y="48" width="35" height="5" fill="#facc15" />
+            
+            {/* Box 2 (Base Right) */}
+            <rect x="38" y="28" width="40" height="37" fill="#2563eb" rx="2" />
+            <rect x="56" y="28" width="6" height="37" fill="#ffffff" />
+            <rect x="38" y="44" width="40" height="6" fill="#ffffff" />
+
+            {/* Box 3 (Top Center) */}
+            <rect x="25" y="8" width="30" height="28" fill="#16a34a" rx="2" />
+            <rect x="38" y="8" width="5" height="28" fill="#facc15" />
+            <rect x="25" y="20" width="30" height="5" fill="#facc15" />
+            <path d="M 40 8 Q 33 2 28 6 Q 24 10 32 12 Z" fill="#eab308" />
+
+            {/* Box 4 (Small side box) */}
+            <rect x="75" y="42" width="28" height="23" fill="#9333ea" rx="2" />
+            <rect x="86" y="42" width="5" height="23" fill="#38bdf8" />
+            <rect x="75" y="51" width="28" height="5" fill="#38bdf8" />
+          </svg>
+        </div>
+
+        {/* Right Side: Detailed SVG Christmas Tree with Delivered Gifts Stack */}
+        <div className="absolute bottom-0 right-4 sm:right-8 z-10 select-none flex items-end">
+          {/* Delivered gifts stack beside tree */}
+          <div className="absolute bottom-0 right-20 sm:right-24 z-20 animate-gift-stack flex items-end">
+            <svg viewBox="0 0 50 40" className="w-12 sm:w-16 h-10 sm:h-12 drop-shadow-md">
+              <rect x="5" y="15" width="22" height="22" fill="#ec4899" rx="2" />
+              <rect x="14" y="15" width="4" height="22" fill="#facc15" />
+              <rect x="5" y="24" width="22" height="4" fill="#facc15" />
+              <rect x="24" y="8" width="20" height="29" fill="#0284c7" rx="2" />
+              <rect x="32" y="8" width="4" height="29" fill="#f43f5e" />
+              <rect x="24" y="20" width="20" height="4" fill="#f43f5e" />
+            </svg>
+          </div>
+
+          {/* Christmas Tree */}
+          <svg viewBox="0 0 90 110" className="w-20 sm:w-28 h-24 sm:h-32 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+            {/* Tree Trunk */}
+            <rect x="40" y="85" width="10" height="20" fill="#78350f" rx="1" />
+            
+            {/* Tree Foliage Layers */}
+            <polygon points="45,10 15,45 75,45" fill="#15803d" />
+            <polygon points="45,30 20,68 70,68" fill="#16a34a" />
+            <polygon points="45,50 25,90 65,90" fill="#22c55e" />
+
+            {/* Tree Ornaments & Lights */}
+            <circle cx="45" cy="28" r="3" fill="#facc15" />
+            <circle cx="35" cy="52" r="2.5" fill="#ef4444" />
+            <circle cx="55" cy="58" r="2.5" fill="#38bdf8" />
+            <circle cx="30" cy="75" r="2.5" fill="#facc15" />
+            <circle cx="58" cy="72" r="2.5" fill="#ec4899" />
+            <circle cx="45" cy="65" r="2.5" fill="#facc15" />
+
+            {/* Glowing Star on Top */}
+            <polygon points="45,2 47,8 53,8 48,12 50,18 45,14 40,18 42,12 37,8 43,8" fill="#facc15" filter="drop-shadow(0 0 6px #fde047)" />
+          </svg>
+        </div>
+
+        {/* Animated Snowman Running & Delivering Loop */}
+        <div className="animate-snowman-delivery absolute bottom-0 w-24 h-28 sm:w-28 sm:h-32 z-20">
+          <div className="animate-body-bounce w-full h-full relative">
+            <svg viewBox="0 0 100 120" className="w-full h-full drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+              {/* Wooden Stick Arms */}
+              <g className="animate-arm-left">
+                <line x1="32" y1="65" x2="10" y2="50" stroke="#8b4513" strokeWidth="4" strokeLinecap="round" />
+                <line x1="18" y1="58" x2="12" y2="45" stroke="#8b4513" strokeWidth="3" strokeLinecap="round" />
+              </g>
+              <g className="animate-arm-right">
+                <line x1="68" y1="65" x2="90" y2="50" stroke="#8b4513" strokeWidth="4" strokeLinecap="round" />
+                <line x1="82" y1="58" x2="88" y2="45" stroke="#8b4513" strokeWidth="3" strokeLinecap="round" />
+              </g>
+
+              {/* Lower Body Snowball with 3D Shading */}
+              <circle cx="50" cy="80" r="30" fill="url(#snowGrad)" stroke="#cbd5e1" strokeWidth="1" />
+              
+              {/* Upper Body Snowball with 3D Shading */}
+              <circle cx="50" cy="50" r="21" fill="url(#snowGrad)" stroke="#cbd5e1" strokeWidth="1" />
+
+              {/* Coal Buttons */}
+              <circle cx="50" cy="44" r="2" fill="#1e293b" />
+              <circle cx="50" cy="52" r="2.2" fill="#1e293b" />
+              <circle cx="50" cy="60" r="2.2" fill="#1e293b" />
+
+              {/* Flowing Red Scarf */}
+              <g>
+                <path d="M 32 38 Q 50 44 68 38 L 70 42 Q 50 48 30 42 Z" fill="#dc2626" />
+                <g className="animate-scarf">
+                  <path d="M 62 40 Q 75 55 85 70 L 78 74 Q 68 60 58 46 Z" fill="#b91c1c" />
+                </g>
+              </g>
+
+              {/* Head Snowball */}
+              <circle cx="50" cy="24" r="15" fill="url(#snowGrad)" stroke="#cbd5e1" strokeWidth="1" />
+
+              {/* Coal Eyes */}
+              <circle cx="45" cy="21" r="1.8" fill="#1e293b" />
+              <circle cx="55" cy="21" r="1.8" fill="#1e293b" />
+
+              {/* Carrot Nose */}
+              <polygon points="50,24 62,26 50,28" fill="#f97316" stroke="#c2410c" strokeWidth="0.5" />
+
+              {/* Smiling Mouth */}
+              <path d="M 44 31 Q 50 36 56 31" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
+
+              {/* Top Hat */}
+              <g>
+                <rect x="36" y="6" width="28" height="4" fill="#0f172a" rx="1" />
+                <rect x="41" y="-8" width="18" height="15" fill="#0f172a" rx="2" />
+                <rect x="41" y="2" width="18" height="3" fill="#dc2626" />
+              </g>
+
+              {/* Gift Box carried in hands */}
+              <g className="animate-gift-stack">
+                <rect x="62" y="55" width="22" height="20" fill="#e11d48" rx="2" />
+                <rect x="71" y="55" width="4" height="20" fill="#facc15" />
+                <rect x="62" y="63" width="22" height="4" fill="#facc15" />
+              </g>
+
+              {/* Gradients */}
+              <defs>
+                <radialGradient id="snowGrad" cx="35%" cy="35%" r="75%">
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="70%" stopColor="#f1f5f9" />
+                  <stop offset="100%" stopColor="#cbd5e1" />
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Christmas Snow Falling & Holiday Elements */}
+      <div className="fixed inset-0 pointer-events-none z-40 overflow-hidden">
+        {Array.from({ length: 45 }).map((_, i) => (
+          <div
+            key={`snow-${i}`}
+            className="absolute text-white/80 animate-snow-fall select-none"
+            style={{
+              left: `${(i * 2.3) % 100}%`,
+              top: `-5%`,
+              fontSize: `${8 + (i % 10)}px`,
+              opacity: 0.4 + (i % 6) * 0.1,
+              animationDuration: `${5 + (i % 7)}s`,
+              animationDelay: `${(i * 0.3) % 5}s`,
+              animationIterationCount: 'infinite'
+            }}
+          >
+            {i % 3 === 0 ? '❄' : i % 3 === 1 ? '❅' : '⋆'}
+          </div>
+        ))}
+      </div>
+
+      {/* Scrolling Christmas Trees & Glowing Stars at the sides */}
+      <div className="absolute top-32 left-6 z-30 pointer-events-none hidden xl:flex flex-col items-center select-none opacity-90 animate-pulse">
+        <span className="text-2xl filter drop-shadow-[0_0_12px_rgba(250,204,21,0.9)]">⭐</span>
+        <span className="text-4xl -mt-1">🎄</span>
+        <span className="text-[10px] font-mono tracking-widest text-emerald-400 mt-1 bg-neutral-950/80 px-2 py-0.5 rounded border border-emerald-500/30 shadow-lg">XMAS TREE</span>
+      </div>
+
+      <div className="absolute top-[850px] right-6 z-30 pointer-events-none hidden xl:flex flex-col items-center select-none opacity-90 animate-pulse" style={{ animationDelay: '1s' }}>
+        <span className="text-2xl filter drop-shadow-[0_0_12px_rgba(250,204,21,0.9)]">🌟</span>
+        <span className="text-4xl -mt-1">🎄</span>
+        <span className="text-[10px] font-mono tracking-widest text-amber-400 mt-1 bg-neutral-950/80 px-2 py-0.5 rounded border border-amber-500/30 shadow-lg">HOLIDAY TREE</span>
+      </div>
+
+      <div className="absolute top-[1600px] left-6 z-30 pointer-events-none hidden xl:flex flex-col items-center select-none opacity-90 animate-pulse" style={{ animationDelay: '1.5s' }}>
+        <span className="text-2xl filter drop-shadow-[0_0_12px_rgba(250,204,21,0.9)]">⭐</span>
+        <span className="text-4xl -mt-1">🎄</span>
+        <span className="text-[10px] font-mono tracking-widest text-emerald-400 mt-1 bg-neutral-950/80 px-2 py-0.5 rounded border border-emerald-500/30 shadow-lg">SNOWY PINE</span>
+      </div>
+
+      <div className="absolute top-[2350px] right-6 z-30 pointer-events-none hidden xl:flex flex-col items-center select-none opacity-90 animate-pulse" style={{ animationDelay: '0.5s' }}>
+        <span className="text-2xl filter drop-shadow-[0_0_12px_rgba(250,204,21,0.9)]">🌟</span>
+        <span className="text-4xl -mt-1">🎄</span>
+        <span className="text-[10px] font-mono tracking-widest text-amber-400 mt-1 bg-neutral-950/80 px-2 py-0.5 rounded border border-amber-500/30 shadow-lg">FESTIVE TREE</span>
+      </div>
+
       {/* Background Ambient Lighting Mesh */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[-10%] right-[-5%] w-[550px] h-[550px] bg-neutral-800/40 rounded-full blur-[140px]" />
@@ -665,50 +838,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="pt-2 space-y-3 relative p-4 rounded-xl bg-neutral-950/80 border border-pink-500/30 shadow-[0_0_25px_rgba(236,72,153,0.15)] overflow-hidden">
-                {/* Retro Graffiti background tags / spray accents */}
-                <div className="absolute -top-3 -right-2 text-[10px] font-mono font-black uppercase text-pink-500/25 pointer-events-none select-none tracking-[0.3em]">
-                  [ 1998 ARCADE ]
-                </div>
-                <div className="absolute -bottom-2 -left-2 text-[10px] font-mono font-black uppercase text-cyan-400/25 pointer-events-none select-none tracking-[0.3em]">
-                  VICTORY // NVIDIA
-                </div>
 
-                <h3 className="text-lg sm:text-xl font-black uppercase tracking-wider text-white flex items-center gap-2 relative z-10" style={{ textShadow: '2px 2px 0px #ec4899, -2px -2px 0px #06b6d4' }}>
-                  <span className="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping" />
-                  GTA VI PC Port
-                </h3>
-                <div className="flex flex-wrap items-center gap-3 relative z-10">
-                  <a
-                    href="https://github.com/trustno1-coder/VIctory-NVIDIA"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => handleRetroClick(e, 'GitHub')}
-                    className="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-xs font-mono font-bold text-pink-400 hover:text-pink-300 border border-pink-500/50 hover:border-pink-400 transition-all shadow-[0_0_12px_rgba(236,72,153,0.2)] inline-flex items-center gap-1.5 active:scale-95 cursor-pointer"
-                  >
-                    <span>GitHub Repository</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="magnet:?xt=urn:btih:465d6a0eac381e68ca77115f44f19f0c968b9590&tr=udp://open.tracker.cl:1337/announce"
-                    onClick={(e) => handleRetroClick(e, 'Magnet')}
-                    className="px-4 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 border border-cyan-500/50 hover:border-cyan-400 transition-all shadow-[0_0_12px_rgba(6,182,212,0.2)] inline-flex items-center gap-1.5 active:scale-95 cursor-pointer"
-                  >
-                    <span>Magnet Link</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-
-                {/* Floating Retro Game Click Animation Popup */}
-                {clickAnim && (
-                  <div 
-                    className="fixed z-50 pointer-events-none text-xs font-mono font-black text-amber-400 bg-neutral-950 px-3 py-1 rounded border border-amber-400/80 shadow-[0_0_15px_rgba(251,191,36,0.8)] animate-bounce"
-                    style={{ left: `${clickAnim.x}px`, top: `${clickAnim.y - 40}px`, transform: 'translateX(-50%)' }}
-                  >
-                    ✨ {clickAnim.text} ✨
-                  </div>
-                )}
-              </div>
 
               <div className="pt-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-neutral-400 block text-interactive">

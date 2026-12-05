@@ -175,3 +175,108 @@
   will-change: transform, opacity;
 }
 
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) translateX(35px);
+    opacity: 0;
+  }
+}
+
+.animate-snow-fall {
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowmanDelivery {
+  0% {
+    left: 80px;
+    transform: scaleX(1);
+  }
+  38% {
+    left: calc(100vw - 150px);
+    transform: scaleX(1);
+  }
+  42% {
+    left: calc(100vw - 150px);
+    transform: scaleX(-1);
+  }
+  90% {
+    left: 80px;
+    transform: scaleX(-1);
+  }
+  94% {
+    left: 80px;
+    transform: scaleX(1);
+  }
+  100% {
+    left: 80px;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes giftStackGrow {
+  0%, 38% { transform: scale(1); opacity: 1; }
+  39%, 93% { transform: scale(1); opacity: 1; }
+  94%, 100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes bodyBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes armSwingLeft {
+  0%, 100% { transform: rotate(-15deg); transform-origin: 30px 65px; }
+  50% { transform: rotate(25deg); transform-origin: 30px 65px; }
+}
+
+@keyframes armSwingRight {
+  0%, 100% { transform: rotate(20deg); transform-origin: 70px 65px; }
+  50% { transform: rotate(-20deg); transform-origin: 70px 65px; }
+}
+
+@keyframes scarfFlutter {
+  0%, 100% { transform: rotate(0deg) scaleX(1); }
+  50% { transform: rotate(-12deg) scaleX(1.15); }
+}
+
+.animate-snowman-delivery {
+  animation: snowmanDelivery 12s ease-in-out infinite;
+  will-change: left, transform;
+}
+
+.animate-gift-stack {
+  animation: giftStackGrow 12s linear infinite;
+}
+
+
+.animate-body-bounce {
+  animation: bodyBounce 0.35s ease-in-out infinite;
+}
+
+.animate-arm-left {
+  animation: armSwingLeft 0.35s ease-in-out infinite;
+}
+
+.animate-arm-right {
+  animation: armSwingRight 0.35s ease-in-out infinite;
+}
+
+.animate-scarf {
+  animation: scarfFlutter 0.35s ease-in-out infinite;
+}
+
+
+
+
