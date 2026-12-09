@@ -929,7 +929,7 @@ export default function App() {
 
                   <img
                     ref={imageRef}
-                    src="./profile.png"
+                    src="https://res.cloudinary.com/k14qmg0t/image/upload/v1796860545/67738887-94d2-49e9-a69a-a62f94374f38_removalai_preview.png"
                     alt="Rumeth Thawasara - Director, Producer, Audio Engineer & Digital Marketer"
                     referrerPolicy="no-referrer"
                     className="relative z-10 w-full h-full object-contain object-bottom profile-glow-filter transition-transform ease-out will-change-transform"
